@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 
 import httpStatus from 'http-status-codes';
-import { check } from "zod";
+
 
 export const globalErrorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
 
@@ -10,7 +10,7 @@ export const globalErrorHandler = (err: any, req: Request, res: Response, next: 
     const responseError = {
         status: "error",
         message: "",
-        errors: []
+        errors: err
     }
 
     // Jod Error check

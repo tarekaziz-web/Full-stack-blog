@@ -1,11 +1,10 @@
 import httpStatus from 'http-status-codes';
-import { check } from "zod";
 export const globalErrorHandler = (err, req, res, next) => {
     const statusCode = httpStatus.INTERNAL_SERVER_ERROR;
     const responseError = {
         status: "error",
         message: "",
-        errors: []
+        errors: err
     };
     // Jod Error check
     if (err.name == "ZodError") {

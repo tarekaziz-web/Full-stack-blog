@@ -2,6 +2,7 @@ import type { Response } from "express";
 import { User } from "../user/user.model.js";
 import type { IAuth } from "./auth.interface.js"
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 
 const login = async (payload: IAuth, res: Response) => {
@@ -26,7 +27,7 @@ const login = async (payload: IAuth, res: Response) => {
 
     }
 
-    const loginUser = {
+    const tokenPayload = {
 
         email: isUserExist?.email,
         name: isUserExist?.name,
@@ -36,7 +37,15 @@ const login = async (payload: IAuth, res: Response) => {
 
     }
 
-    return loginUser;
+    const accessToken = jwt.sign(tokenPayload, "secret", {
+        expiresIn: "1h"
+    })
+
+    res.cookie("accessToken", accessToken)
+
+    return {
+        accessToken,
+    };
 
 }
 
