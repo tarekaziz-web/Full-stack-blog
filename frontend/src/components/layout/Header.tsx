@@ -18,7 +18,7 @@ export default function Header() {
                     </div>
                     <div className="flex items-center gap-3">
                         <Button asChild variant="outline" className="hidden sm:inline-flex">
-                            <Link to="/sign-up">Sign Up</Link>
+                            <Link to="/login">Login</Link>
                         </Button>
                         <Search />
                         <ModeToggle />

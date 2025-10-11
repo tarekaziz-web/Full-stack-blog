@@ -17,10 +17,10 @@ const formSchema = z
         email: z.string().trim().email("Please enter a valid email address"),
         password: z
             .string()
-            .min(8, "Password must be at least 8 characters long"),
+            .min(4, "Password must be at least 4 characters long"),
         confirm_password: z
             .string()
-            .min(8, "Password must be at least 8 characters long"),
+            .min(4, "Password must be at least 4 characters long"),
     })
     .refine((data) => data.password === data.confirm_password, {
         path: ["confirm_password"],

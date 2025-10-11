@@ -1,8 +1,9 @@
-import type { Response } from "express";
+import type { Request, Response } from "express";
 import { User } from "../user/user.model.js";
 import type { IAuth } from "./auth.interface.js"
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { createAccessToken, verifyAccessToken } from "../../utils/accesToken.js";
 
 
 const login = async (payload: IAuth, res: Response) => {
@@ -37,11 +38,14 @@ const login = async (payload: IAuth, res: Response) => {
 
     }
 
-    const accessToken = jwt.sign(tokenPayload, "secret", {
-        expiresIn: "1h"
+    const accessToken = createAccessToken(tokenPayload);
+
+    res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false
+
     })
 
-    res.cookie("accessToken", accessToken)
 
     return {
         accessToken,
@@ -49,7 +53,22 @@ const login = async (payload: IAuth, res: Response) => {
 
 }
 
+const me = async (req: Request, res: Response) => {
+    const isAccessToken = req.cookies.accessToken;
+
+    if (!isAccessToken) {
+        res.status(401).json({
+            status: "error",
+            message: "user is not logged in"
+        })
+    }
+
+    const isVerified = verifyAccessToken(isAccessToken);
+    return isVerified;
+
+}
 
 export const AuthServices = {
-    login
+    login,
+    me
 }
