@@ -1,6 +1,8 @@
 import mongoose, { Document } from "mongoose";
 export interface IUser extends Document {
     name: string;
+    role: string;
+    otp: string;
     email: string;
     password: string;
     avatar?: string;

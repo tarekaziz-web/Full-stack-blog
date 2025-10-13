@@ -1,20 +1,25 @@
 import { useMeQuery } from "@/redux/modules/auth/auth.api";
 import type { ComponentType } from "react";
-import { useNavigate } from "react-router";
+import { Navigate } from "react-router";
+
 
 
 export const withAuth = (Component: ComponentType) => {
 
-    return function Com() {
-        const { data } = useMeQuery(undefined);
-        const navigate = useNavigate();
+    return function WithAuthComponent() {
+        const { data, isLoading } = useMeQuery(undefined);
 
-        if (!data) {
-            navigate("/login");
-
+        if (isLoading) {
+            return <p>Loading...</p>;
         }
 
-        return <Component />;
-    }
+        if (data?.status === "success") {
+            return <Component />;
+        }
+
+        return <Navigate to="/login" replace />;
+
+
+    };
 
 }

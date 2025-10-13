@@ -1,7 +1,8 @@
 import { User } from "../user/user.model.js";
-import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { createAccessToken, verifyAccessToken } from "../../utils/accesToken.js";
+import bcrypt from "bcryptjs";
+import { createAccessToken, createShortAccessToken, verifyAccessToken } from "../../utils/accessToken.js";
+import { generateOtp } from "../../utils/makeOtp.js";
 const login = async (payload, res) => {
     const { email, password } = payload;
     const isUserExist = await User.findOne({ email });
@@ -45,8 +46,27 @@ const me = async (req, res) => {
     const isVerified = verifyAccessToken(isAccessToken);
     return isVerified;
 };
+const sendOtp = async (req, res) => {
+    const user = await User.findOne({ email: req.body.email });
+    if (!user) {
+        res.status(401).json({
+            status: "error",
+            message: "user does not exist"
+        });
+    }
+    // send otp to user email - integration pending
+    const updateUser = await User.updateOne({ email: user?.email }, { $set: { otp: generateOtp() } });
+    const accessToken = createShortAccessToken({
+        email: user?.email,
+    });
+    res.cookie("accessToken", accessToken, {
+        httpOnly: true,
+        secure: false
+    });
+};
 export const AuthServices = {
     login,
-    me
+    me,
+    sendOtp
 };
 //# sourceMappingURL=auth.services.js.map

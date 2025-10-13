@@ -2,6 +2,8 @@ import mongoose, { Schema, Document } from "mongoose";
 
 export interface IUser extends Document {
   name: string;
+  role: string;
+  otp: string;
   email: string;
   password: string;
   avatar?: string;
@@ -9,7 +11,7 @@ export interface IUser extends Document {
   isPremium: boolean;
 }
 
-const userSchema = new Schema<IUser>(
+const userSchema = new Schema(
   {
     name: {
       type: String,
@@ -17,6 +19,15 @@ const userSchema = new Schema<IUser>(
       trim: true,
       minlength: [2, "Name must be at least 2 characters long"],
       max_length: [50, "Name cannot exceed 50 characters"],
+    },
+    role: {
+      type: String,
+      enum: ["USER", "ADMIN"],
+      default: "USER",
+    },
+    otp: {
+      type: String,
+      default: "",
     },
     email: {
       type: String,
