@@ -3,9 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { useSendOtpMutation } from "@/redux/modules/auth/auth.api";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import { toast } from "sonner";
 
 import { z } from "zod";
 
@@ -15,14 +17,26 @@ const formSchema = z.object({
 
 function SendOtp() {
 
+    const navigate = useNavigate();
+
+    const [sendOtp] = useSendOtpMutation();
+
     const form = useForm<z.infer<typeof formSchema>>({
         defaultValues: {
             email: "",
         },
         resolver: zodResolver(formSchema),
     });
-    const onSubmit = (data: z.infer<typeof formSchema>) => {
-        console.log(data);
+    const onSubmit = async (data: z.infer<typeof formSchema>) => {
+
+        try {
+            await sendOtp(data).unwrap();
+            navigate("/verify-otp");
+        } catch (error) {
+            console.log(error);
+            toast.error("Failed to send OTP");
+        }
+
     };
 
     return (
