@@ -4,6 +4,9 @@
 import { axiosBaseQuery } from '@/redux/axiosBaseQuery'
 import { createApi } from '@reduxjs/toolkit/query/react'
 
+const tagTypes: string[] = [
+    "USER"
+]
 
 // Define a service using a base URL and expected endpoints
 export const baseApi = createApi({
@@ -11,10 +14,10 @@ export const baseApi = createApi({
     // baseQuery: fetchBaseQuery({
     //     baseUrl: 'http://localhost:4000/api/v1'
     // }),
-
     baseQuery: axiosBaseQuery({
-        baseUrl: 'http://localhost:4000/api/v1'
+        baseUrl: 'http://localhost:4000/api/v1',
     }),
-
     endpoints: () => ({}),
+    tagTypes: tagTypes
+
 })

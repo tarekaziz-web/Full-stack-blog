@@ -44,6 +44,7 @@ function SignUp() {
 
         try {
             const res = await signUp(data)
+
             console.log(res);
 
         } catch (error) {
