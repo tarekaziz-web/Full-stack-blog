@@ -41,9 +41,6 @@ const userSchema = new mongoose.Schema({
         type: Boolean,
         default: false,
     },
-}, {
-    timestamps: true,
-    versionKey: false,
-});
+}, { timestamps: true, versionKey: "" });
 export const User = mongoose.model("User", userSchema);
 //# sourceMappingURL=user.model.js.map

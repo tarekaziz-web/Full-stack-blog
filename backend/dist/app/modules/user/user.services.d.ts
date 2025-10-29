@@ -15,7 +15,7 @@ export declare const UserServices: {
             isPremium: boolean;
         }, {}, {
             timestamps: true;
-            versionKey: false;
+            versionKey: "";
         }> & {
             createdAt: NativeDate;
             updatedAt: NativeDate;
@@ -30,6 +30,8 @@ export declare const UserServices: {
             isPremium: boolean;
         } & {
             _id: import("mongoose").Types.ObjectId;
+        } & {
+            "": number;
         };
         payment: {
             status: any;

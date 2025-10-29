@@ -24,18 +24,18 @@ const data = {
   },
   navMain: [
     {
-      title: "Platform Users",
+      title: "Blog Category ",
       url: "#",
       icon: SquareTerminal,
       isActive: true,
       items: [
         {
-          title: "All Users",
-          url: "#",
+          title: "All Categories",
+          url: "/me/all-category",
         },
         {
-          title: "Create Users",
-          url: "#",
+          title: "Create Category",
+          url: "/me/create-category",
         },
       ],
     },

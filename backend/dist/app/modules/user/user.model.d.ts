@@ -25,7 +25,7 @@ export declare const User: mongoose.Model<{
     isPremium: boolean;
 }, {}, {
     timestamps: true;
-    versionKey: false;
+    versionKey: "";
 }> & {
     createdAt: NativeDate;
     updatedAt: NativeDate;
@@ -40,9 +40,11 @@ export declare const User: mongoose.Model<{
     isPremium: boolean;
 } & {
     _id: mongoose.Types.ObjectId;
+} & {
+    "": number;
 }, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any>, {}, {}, {}, {}, {
     timestamps: true;
-    versionKey: false;
+    versionKey: "";
 }, {
     createdAt: NativeDate;
     updatedAt: NativeDate;
@@ -69,7 +71,7 @@ export declare const User: mongoose.Model<{
     isPremium: boolean;
 }>, {}, mongoose.ResolveSchemaOptions<{
     timestamps: true;
-    versionKey: false;
+    versionKey: "";
 }>> & mongoose.FlatRecord<{
     createdAt: NativeDate;
     updatedAt: NativeDate;
@@ -84,5 +86,7 @@ export declare const User: mongoose.Model<{
     isPremium: boolean;
 }> & {
     _id: mongoose.Types.ObjectId;
+} & {
+    "": number;
 }>>;
 //# sourceMappingURL=user.model.d.ts.map
