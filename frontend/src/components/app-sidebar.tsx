@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import {
-  SquareTerminal,
+  SquareMenu,
 } from "lucide-react"
 
 import { NavMain } from "@/components/nav-main"
@@ -26,8 +26,8 @@ const data = {
     {
       title: "Blog Category ",
       url: "#",
-      icon: SquareTerminal,
-      isActive: true,
+      icon: SquareMenu,
+      isActive: false,
       items: [
         {
           title: "All Categories",
@@ -36,6 +36,22 @@ const data = {
         {
           title: "Create Category",
           url: "/me/create-category",
+        },
+      ],
+    },
+    {
+      title: "Blogs ",
+      url: "#",
+      icon: SquareMenu,
+      isActive: false,
+      items: [
+        {
+          title: "All Blogs",
+          url: "/me/all-blogs",
+        },
+        {
+          title: "Create Blog",
+          url: "/me/create-blog",
         },
       ],
     },

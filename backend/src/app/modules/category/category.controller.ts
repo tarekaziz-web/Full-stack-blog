@@ -47,7 +47,7 @@ const allCategories = catchAsync(async (req: Request, res: Response, next: NextF
 
     res.status(httpStatus.CREATED).json({
         status: "success",
-        message: " Category Created Successfully",
+        message: " Category retrieved Successfully",
         data
     })
 })
